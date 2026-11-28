@@ -13,10 +13,11 @@ const inter = Inter({
 const description = `${profile.name} is a Lead Video Editor and Content Creator in ${profile.city}, editing branded, marketing, promotional, social, and corporate video in Premiere Pro and After Effects.`;
 
 export const metadata: Metadata = {
-  title: `${profile.name} — Video Editor`,
+  title: `${profile.name} — Professional Video Editor`,
   description,
   keywords: [
     "Sai Pramod",
+    "Professional Video Editor",
     "Video Editor",
     "Lead Video Editor",
     "Hyderabad Video Editor",
@@ -28,13 +29,13 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name }],
   robots: "index, follow",
   openGraph: {
-    title: `${profile.name} — Video Editor`,
+    title: `${profile.name} — Professional Video Editor`,
     description,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — Video Editor`,
+    title: `${profile.name} — Professional Video Editor`,
     description,
   },
 };

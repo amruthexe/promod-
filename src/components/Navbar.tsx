@@ -29,7 +29,7 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
       </span>
       <span className="text-[0.9375rem] font-semibold tracking-[-0.02em] text-ink">{profile.name}</span>
       <span aria-hidden className="hidden h-3.5 w-px bg-white/15 lg:block" />
-      <span className="hidden text-[0.8125rem] tracking-[-0.01em] text-ink-3 lg:block">Video Editor</span>
+      <span className="hidden text-[0.8125rem] tracking-[-0.01em] text-ink-3 lg:block">Professional Video Editor</span>
     </a>
   );
 }
