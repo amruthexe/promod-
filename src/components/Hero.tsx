@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { heroReel, heroReelVertical, profile, type Work } from "@/data/portfolio";
 import { Timecode } from "./work/Timecode";
+
+const IDLE_MS = 5000;
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -14,6 +16,9 @@ export default function Hero() {
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
+  // After a few quiet seconds the copy steps aside so the reel plays clean
+  const [idle, setIdle] = useState(false);
+  const idleTimer = useRef<number | undefined>(undefined);
 
   // As the hero scrolls away, the copy lifts and the picture dims — nothing else moves
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
@@ -62,6 +67,29 @@ export default function Hero() {
     return () => io.disconnect();
   }, [reel, reduce, userPaused]);
 
+  const wake = useCallback(() => {
+    setIdle(false);
+    window.clearTimeout(idleTimer.current);
+    idleTimer.current = window.setTimeout(() => {
+      // Never hide while a keyboard user is on a control in the hero
+      const el = document.activeElement as HTMLElement | null;
+      if (el && sectionRef.current?.contains(el) && el.matches(":focus-visible")) return;
+      setIdle(true);
+    }, IDLE_MS);
+  }, []);
+
+  useEffect(() => {
+    wake();
+    const onScroll = () => {
+      if (window.scrollY < window.innerHeight) wake();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(idleTimer.current);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [wake]);
+
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -79,6 +107,14 @@ export default function Hero() {
       id="top"
       ref={sectionRef}
       aria-labelledby="hero-title"
+      onPointerMove={(e) => {
+        // Only the region where the copy lives brings it back; the rest of the frame is for watching
+        const r = e.currentTarget.getBoundingClientRect();
+        if (e.pointerType === "mouse" && e.clientY > r.top + r.height * 0.4 && e.clientX < r.left + r.width * 0.65) wake();
+      }}
+      onPointerDown={wake}
+      onFocus={wake}
+      onKeyDown={wake}
       className="relative isolate flex h-[100svh] min-h-[620px] max-h-[1100px] flex-col justify-end overflow-hidden bg-black"
     >
       {/* Picture */}
@@ -95,9 +131,9 @@ export default function Hero() {
           onPause={() => setPlaying(false)}
           className={`h-full w-full object-cover transition-opacity duration-[1400ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}
         />
-        {/* Legibility: a deep floor for the type, a light ceiling for the nav */}
+        {/* Legibility: a deep floor for the type, a light ceiling for the nav. Lifts when the copy steps aside. */}
         <div
-          className="absolute inset-0"
+          className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${idle ? "opacity-40" : "opacity-100"}`}
           style={{
             background:
               "linear-gradient(to top, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.78) 32%, rgba(0,0,0,0.4) 62%, rgba(0,0,0,0.12) 100%)",
@@ -108,7 +144,12 @@ export default function Hero() {
       </div>
 
       {/* Copy */}
-      <motion.div style={reduce ? undefined : { y: copyY, opacity: copyOpacity }} className="page pb-10 md:pb-16">
+      <motion.div style={reduce ? undefined : { y: copyY, opacity: copyOpacity }} className="page pb-28 md:pb-16">
+        <div
+          className={`transition-[opacity,transform,filter] duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            idle ? "pointer-events-none translate-y-3 opacity-0 blur-[2px]" : "opacity-100"
+          }`}
+        >
         <p className="rise mb-5 text-footnote font-semibold text-white/75 md:text-body" style={{ animationDelay: "0.1s" }}>
           {profile.title} · {profile.city}
         </p>
@@ -137,8 +178,14 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Slate: record light, running timecode, title, pause */}
-          <div className="flex items-center gap-3 self-start md:self-auto">
+        </div>
+        </div>
+      </motion.div>
+
+      {/* Slate stays on screen so the reel can always be paused */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0">
+        <div className="page flex justify-start pb-8 md:justify-end md:pb-16">
+          <div className="pointer-events-auto flex items-center gap-3">
             <div className="flex items-center gap-2.5 font-mono text-caption text-white/85">
               <span aria-hidden className={`h-2 w-2 rounded-full transition-colors ${playing ? "bg-rec" : "bg-white/40"}`} />
               <Timecode videoRef={videoRef} />
@@ -154,7 +201,7 @@ export default function Hero() {
             </button>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -115,6 +115,8 @@ export interface Work {
   duration: number;
   /** Frame (seconds) used as the still before playback. Defaults to 1s; skips black lead-ins. */
   posterAt?: number;
+  /** Large file: never autoplay it on phones; it streams only when opened */
+  heavy?: boolean;
 }
 
 export const heroReel: Work = {
@@ -139,19 +141,20 @@ export const heroReelVertical: Work = {
 };
 
 export const featuredWork: Work = {
-  id: "vantara-edit",
-  title: "Vantara Edit",
-  src: "/videos/vantara-edit.mp4",
+  id: "dino-player-reveal",
+  title: "Dino Player Reveal",
+  src: "/videos/dino-player-reveal.mp4",
   orientation: "vertical",
-  width: 1072,
-  height: 1928,
-  duration: 35.8,
+  width: 720,
+  height: 1280,
+  duration: 22.7,
+  posterAt: 4,
 };
 
 export const works: Work[] = [
   { id: "clothing-storytelling", title: "Clothing Storytelling", src: "/videos/clothing-storytelling.mp4", orientation: "vertical", width: 720, height: 1280, duration: 60.3 },
   { id: "real-estate", title: "Real Estate", src: "/videos/real-estate.mp4", orientation: "vertical", width: 720, height: 1280, duration: 51.8 },
-  { id: "dino-player-reveal", title: "Dino Player Reveal", src: "/videos/dino-player-reveal.mp4", orientation: "vertical", width: 720, height: 1280, duration: 22.7, posterAt: 4 },
+  { id: "vantara-edit", title: "Vantara Edit", src: "/videos/vantara-edit.mp4", orientation: "vertical", width: 1072, height: 1928, duration: 35.8, heavy: true },
   { id: "hiring-video", title: "Hiring Video", src: "/videos/hiring-video.mp4", orientation: "vertical", width: 720, height: 1280, duration: 26.3 },
   { id: "clothing-brand", title: "Clothing Brand", src: "/videos/clothing-brand.mp4", orientation: "vertical", width: 720, height: 1280, duration: 18.8 },
   { id: "hs-2", title: "HS — Part 2", src: "/videos/hs-2.mp4", orientation: "landscape", width: 1276, height: 718, duration: 22.9 },

@@ -19,12 +19,15 @@ function Featured({ work, onOpen, suspended }: { work: WorkItem; onOpen: () => v
   const [autoplay, setAutoplay] = useState(false);
 
   useEffect(() => {
-    setAutoplay(canAutoplayHeavyMedia() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const allowed = !nav.connection?.saveData && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setAutoplay(allowed && (!work.heavy || canAutoplayHeavyMedia()));
+  }, [work.heavy]);
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
+    v.muted = true;
     if (visible && autoplay && !suspended) v.play().catch(() => {});
     else v.pause();
   }, [visible, autoplay, suspended, near]);

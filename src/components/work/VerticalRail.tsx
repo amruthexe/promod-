@@ -151,7 +151,7 @@ export default function VerticalRail({
             <RailCard
               work={w}
               active={i === active}
-              playing={i === active && inView && motionOk && !suspended}
+              playing={i === active && inView && motionOk && !suspended && !w.heavy}
               onOpen={() => onOpen(w)}
               onSelect={() => goTo(i)}
             />
