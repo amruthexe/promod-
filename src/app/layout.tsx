@@ -1,67 +1,61 @@
 import type { Metadata, Viewport } from "next";
-import { Sora, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import Background from "@/components/Background";
-import CustomCursor from "@/components/CustomCursor";
 import { profile } from "@/data/portfolio";
 
-const sora = Sora({
-  subsets: ["latin"],
-  variable: "--font-sora",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
+// Fallback for non-Apple devices. Apple devices render the system font (SF Pro) first.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 });
 
+const description = `${profile.name} is a Lead Video Editor and Content Creator in ${profile.city}, editing branded, marketing, promotional, social, and corporate video in Premiere Pro and After Effects.`;
+
 export const metadata: Metadata = {
-  title: `${profile.name} | Premium Video Editor Portfolio`,
-  description: `${profile.name} is a ${profile.role} specializing in high-retention short-form video editing, color grading, cinematic sound design, and creative motion graphics.`,
+  title: `${profile.name} — Video Editor`,
+  description,
   keywords: [
+    "Sai Pramod",
     "Video Editor",
-    "Motion Graphics",
-    "High Retention Edits",
-    "Short Form Video Editor",
-    "YouTube Shorts Editor",
-    "TikTok Editor",
-    "DaVinci Resolve Colorist",
-    "After Effects Editor",
-    "Premiere Pro Editor",
-    "Promod Santhosh",
+    "Lead Video Editor",
+    "Hyderabad Video Editor",
+    "Premiere Pro",
+    "After Effects",
+    "AI Video",
+    "Content Creator",
   ],
   authors: [{ name: profile.name }],
   robots: "index, follow",
+  openGraph: {
+    title: `${profile.name} — Video Editor`,
+    description,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — Video Editor`,
+    description,
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
-  initialScale: 1.0,
+  initialScale: 1,
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body
-        className={`${sora.variable} ${inter.variable} antialiased bg-[#050505] text-white min-h-screen relative font-sans`}
-        style={{
-          // Set body font-family to Inter
-          fontFamily: "var(--font-inter), sans-serif",
-        }}
-      >
-        {/* Interactive canvas particles and red glows backdrop */}
-        <Background />
-
-        {/* Custom interactive cursor tracking */}
-        <CustomCursor />
-
-        {/* Content injection */}
+    <html lang="en" className={inter.variable}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-footnote focus:text-black"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

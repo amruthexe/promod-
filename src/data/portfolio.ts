@@ -1,217 +1,173 @@
-export interface Skill {
-  name: string;
-  description: string;
-  category: string;
-  iconName: string;
-}
+// Every fact on the site comes from this file, and every fact here comes from
+// resource/Sai Pramod Resume.pdf or the video files in resource/videos.
 
-export interface Project {
-  title: string;
-  description: string;
-  thumbnail: string;
-  technologies: string[];
-  liveUrl: string;
-  githubUrl: string;
-}
+export const profile = {
+  name: "Sai Pramod",
+  shortName: "Pramod",
+  title: "Lead Video Editor",
+  disciplines: ["Lead Video Editor", "Content Creator", "AI Video & Creative"],
+  city: "Hyderabad",
+  location: "Hyderabad, Telangana, India",
+  email: "chukkasaipramod@gmail.com",
+  phone: "+91 70751 31596",
+  phoneHref: "tel:+917075131596",
+  instagram: "https://instagram.com/pramod.mov",
+  instagramHandle: "@pramod.mov",
+  resumeUrl: "/resume/Sai-Pramod-Resume.pdf",
+  resumeFileName: "Sai-Pramod-Resume.pdf",
+  summary:
+    "Lead Video Editor and Content Creator focused on social, branded, marketing, promotional, and corporate content. Strong in visual storytelling and audience-focused editing, with Adobe Premiere Pro and After Effects as the primary workflow.",
+  summaryMore:
+    "Experienced in AI-assisted video production, AI video models, AI voice and speech workflows, motion design, sound, pacing, and finishing.",
+};
 
-export interface VideoProject {
-  title: string;
-  category: string;
-  videoUrl: string;
-  views?: string;
-}
-
-export interface Service {
-  title: string;
-  description: string;
-  iconName: string;
-}
+export const facts = [
+  { value: "3M+", label: "Views on storytelling content created independently" },
+  { value: "4", label: "Editors led at Mreatives" },
+  { value: "2024", label: "Editing professionally since" },
+];
 
 export interface ExperienceItem {
   role: string;
   company: string;
+  place: string;
   period: string;
-  description: string;
+  points: string[];
 }
-
-export interface Testimonial {
-  name: string;
-  role: string;
-  company: string;
-  review: string;
-  avatar: string;
-}
-
-export const profile = {
-  name: "Promod Santhosh",
-  role: "Creating high-retention edits that make brands look premium.",
-  subRole: "Video Editor & Motion Designer",
-  tagline: "Premium short-form content for brands, creators, gyms, and ecommerce businesses.",
-  email: "promod.santhosh@gmail.com",
-  whatsapp: "+1 (555) 019-2834",
-  instagram: "https://instagram.com/promodsanthosh",
-  github: "https://github.com/promodsanthosh",
-  linkedin: "https://linkedin.com/in/promodsanthosh",
-};
-
-export const skills: Skill[] = [
-  {
-    name: "Retention Pacing & Rhythm",
-    description: "Structuring narrative flow, hook timing, and visual retention loops that maximize viewer average watch duration.",
-    category: "Editing",
-    iconName: "Sparkles",
-  },
-  {
-    name: "Acoustic Sound Design",
-    description: "Layering ambient textures, cinematic SFX transitions, riser swells, and clear vocal leveling for spatial audio depth.",
-    category: "Audio",
-    iconName: "Volume2",
-  },
-  {
-    name: "Cinematic Color Grading",
-    description: "Crafting customized color profiles, dynamic lighting adjustments, and look matching across commercial shoots.",
-    category: "Visuals",
-    iconName: "Palette",
-  },
-  {
-    name: "Motion Captions & Graphics",
-    description: "Designing sleek tracking titles, kinetic typography subtitles, modern text effects, and custom vector callouts.",
-    category: "Graphics",
-    iconName: "Layers",
-  },
-];
-
-export const projects: Project[] = [
-  {
-    title: "Vortex Creative Showreel",
-    description: "A fast-paced showcase reel combining multi-layer masking transitions, heavy sound effects, and kinetic text overlays.",
-    thumbnail: "/images/project-reel.jpg",
-    technologies: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
-    liveUrl: "#",
-    githubUrl: "#",
-  },
-  {
-    title: "Aura Brand Commercial",
-    description: "An aesthetic commercial video for a luxury watch brand with high-contrast color grading, speed ramps, and spatial sound design.",
-    thumbnail: "/images/project-commercial.jpg",
-    technologies: ["DaVinci Resolve", "Premiere Pro", "Audition"],
-    liveUrl: "#",
-    githubUrl: "#",
-  },
-  {
-    title: "Retention Short Series",
-    description: "A series of viral TikTok and Instagram vertical videos optimized with intense hooks and quick cuts for maximum user engagement.",
-    thumbnail: "/images/project-shorts.jpg",
-    technologies: ["After Effects", "Premiere Pro", "Photoshop"],
-    liveUrl: "#",
-    githubUrl: "#",
-  },
-  {
-    title: "Cinematic Travel Narrative",
-    description: "A documentary-style travel film focused on cinematic storytelling, environment tracking, soundscapes, and color tone grading.",
-    thumbnail: "/images/project-travel.jpg",
-    technologies: ["Premiere Pro", "After Effects", "Audition"],
-    liveUrl: "#",
-    githubUrl: "#",
-  },
-];
-
-export const services: Service[] = [
-  {
-    title: "Short-Form Production",
-    description: "High-retention vertical edits for TikTok, YouTube Shorts, and Instagram Reels designed to go viral.",
-    iconName: "Play",
-  },
-  {
-    title: "Cinematic Color Grading",
-    description: "Professional grade mapping to establish consistent luxury visual palettes for high-end commercials.",
-    iconName: "Palette",
-  },
-  {
-    title: "Acoustic Audio FX",
-    description: "Multi-layered sound design, vocal cleanup, and background textures to deeply immerse viewers.",
-    iconName: "Volume2",
-  },
-  {
-    title: "Kinetic Typography",
-    description: "Custom fonts, custom pop animations, tracking titles, and graphical overlays that capture attention.",
-    iconName: "Sparkles",
-  },
-  {
-    title: "Creative Storyboarding",
-    description: "Pacing planning, scene transitions structure, and visual hooks preparation before video post-production.",
-    iconName: "Compass",
-  },
-];
 
 export const experience: ExperienceItem[] = [
   {
-    role: "Lead Creative Video Editor",
-    company: "Vibe Studios",
-    period: "2024 - Present",
-    description: "Directing the post-production pipeline for premium creator brands. Engineered key pacing frames that increased watch-time averages by 35% on YouTube.",
+    role: "Lead Video Editor",
+    company: "Mreatives",
+    place: "Hyderabad",
+    period: "Aug 2026 – Present",
+    points: [
+      "Lead a team of 4 editors, managing task allocation, creative direction, review cycles, and delivery.",
+      "Edit branded, marketing, promotional, social media, and corporate video content for clients and campaigns.",
+      "Integrate AI-generated video and visual assets using Higgsfield and knowledge of emerging AI video models.",
+    ],
   },
   {
-    role: "Senior Video Editor",
-    company: "Apex Media Group",
-    period: "2022 - 2024",
-    description: "Cut and graded over 150 short-form video ads for luxury fashion and ecommerce clients. Managed sound design and multi-clip sync workflows.",
+    role: "Video Editor",
+    company: "Mreatives",
+    place: "Hyderabad",
+    period: "Jan 2026 – Aug 2026",
+    points: [
+      "Handled cutting, sequencing, pacing, sound design, color correction, transitions, motion graphics, and final delivery.",
+      "Worked with creative teams to translate briefs and concepts into polished, platform-ready video content.",
+    ],
   },
   {
-    role: "Freelance Motion Graphics Specialist",
-    company: "Aura Creative Agency",
-    period: "2020 - 2022",
-    description: "Designed bespoke motion titles, intro cards, tracking callouts, and animated overlays for social branding and visual marketing campaigns.",
+    role: "Video Editor Intern",
+    company: "Digital Genie",
+    place: "Vijayawada",
+    period: "Jul 2025 – Dec 2025",
+    points: [
+      "Edited promotional and social content across cutting, sequencing, subtitles, transitions, audio synchronization, and finishing.",
+    ],
+  },
+  {
+    role: "Freelance Video Editor",
+    company: "Independent",
+    place: "Remote",
+    period: "2024 – 2025",
+    points: ["Created reels, YouTube videos, cinematic edits, and promotional content for creators and small businesses."],
   },
 ];
 
-export const testimonials: Testimonial[] = [
-  {
-    name: "Sarah Jenkins",
-    role: "Chief Executive Officer",
-    company: "Luxe Agency",
-    review: "Promod is an extraordinary video editor who understands retention pacing at a cellular level. The commercials he cut for us spiked our viewer conversion rates by 40%.",
-    avatar: "/images/avatar-sarah.jpg",
-  },
-  {
-    name: "Marcus Chen",
-    role: "Creative Director",
-    company: "Vibe Media",
-    review: "Amazing sense of rhythm and timing. The sound design layers he adds to our video content provide an premium cinematic depth that casual edits miss completely.",
-    avatar: "/images/avatar-marcus.jpg",
-  },
-  {
-    name: "Elena Rostova",
-    role: "YouTube Producer",
-    company: "TechPulse Network",
-    review: "He took our raw horizontal footage and turned it into highly engaging, viral short-form clips. An absolute expert in motion titles and pacing.",
-    avatar: "/images/avatar-elena.jpg",
-  },
+export const tools = [
+  { name: "Adobe Premiere Pro", level: "Advanced" },
+  { name: "Adobe After Effects", level: "Intermediate" },
+  { name: "DaVinci Resolve", level: "Basic – Intermediate" },
+  { name: "Higgsfield", level: "AI video" },
+  { name: "Blender", level: "Basic" },
+  { name: "Adobe Photoshop", level: "Basic" },
 ];
 
-export const videoProjects: VideoProject[] = [
-  {
-    title: "Live Showcase",
-    category: "Reel",
-    videoUrl: "MEm1v472lxU",
-    views: "2.4M+ Views",
-  },
-  {
-    title: "Creative Story",
-    category: "Brand Story",
-    videoUrl: "0haM5x--e2g",
-    views: "1.2M+ Views",
-  },
-  {
-    title: "High Retention Edit",
-    category: "Property Film",
-    videoUrl: "yY7dmH2oL9I",
-    views: "850K+ Views",
-  },
-  {
-    title: "Viral Hook",
-    category: "Short Form",
-    videoUrl: "V-yny0InShE",
-    views: "1.6M+ Views",
-  },
+export const capabilities = [
+  { group: "Story & audio", items: ["Visual storytelling", "Content ideation", "Pacing", "Sound design", "AI voice & speech workflows"] },
+  { group: "Motion & finishing", items: ["Motion graphics", "Compositing", "Transitions", "Color correction & finishing"] },
+  { group: "AI video", items: ["AI video generation & integration", "Modern video models", "AI-assisted production"] },
+  { group: "Leadership", items: ["Team management", "Creative review", "Production coordination", "Deadline management"] },
+];
+
+export const education = [
+  { title: "B.Tech — Information Technology", place: "Bapatla Engineering College, Bapatla" },
+  { title: "Diploma — Civil Engineering", place: "PSCMR College" },
+  { title: "Tharun Speaks — Cohort 14", place: "Content creation, storytelling, communication & personal branding" },
+];
+
+// ---------------------------------------------------------------------------
+// Video work — files in public/videos, copied from resource/videos.
+// Titles come from the original filenames; dimensions and durations from the files.
+// ---------------------------------------------------------------------------
+
+export type WorkOrientation = "vertical" | "landscape";
+
+export interface Work {
+  id: string;
+  title: string;
+  src: string;
+  orientation: WorkOrientation;
+  width: number;
+  height: number;
+  /** seconds */
+  duration: number;
+  /** Frame (seconds) used as the still before playback. Defaults to 1s; skips black lead-ins. */
+  posterAt?: number;
+}
+
+export const heroReel: Work = {
+  id: "grid-pattern-edit",
+  title: "Grid Pattern Edit",
+  src: "/videos/grid-pattern-edit.mp4",
+  orientation: "landscape",
+  width: 1276,
+  height: 718,
+  duration: 21.3,
+};
+
+// Shown instead of heroReel on portrait phones, so the hero is never a cropped widescreen frame
+export const heroReelVertical: Work = {
+  id: "clothing-brand",
+  title: "Clothing Brand",
+  src: "/videos/clothing-brand.mp4",
+  orientation: "vertical",
+  width: 720,
+  height: 1280,
+  duration: 18.8,
+};
+
+export const featuredWork: Work = {
+  id: "vantara-edit",
+  title: "Vantara Edit",
+  src: "/videos/vantara-edit.mp4",
+  orientation: "vertical",
+  width: 1072,
+  height: 1928,
+  duration: 35.8,
+};
+
+export const works: Work[] = [
+  { id: "clothing-storytelling", title: "Clothing Storytelling", src: "/videos/clothing-storytelling.mp4", orientation: "vertical", width: 720, height: 1280, duration: 60.3 },
+  { id: "real-estate", title: "Real Estate", src: "/videos/real-estate.mp4", orientation: "vertical", width: 720, height: 1280, duration: 51.8 },
+  { id: "dino-player-reveal", title: "Dino Player Reveal", src: "/videos/dino-player-reveal.mp4", orientation: "vertical", width: 720, height: 1280, duration: 22.7, posterAt: 4 },
+  { id: "hiring-video", title: "Hiring Video", src: "/videos/hiring-video.mp4", orientation: "vertical", width: 720, height: 1280, duration: 26.3 },
+  { id: "clothing-brand", title: "Clothing Brand", src: "/videos/clothing-brand.mp4", orientation: "vertical", width: 720, height: 1280, duration: 18.8 },
+  { id: "hs-2", title: "HS — Part 2", src: "/videos/hs-2.mp4", orientation: "landscape", width: 1276, height: 718, duration: 22.9 },
+  { id: "hs-1", title: "HS — Part 1", src: "/videos/hs-1.mp4", orientation: "landscape", width: 1276, height: 718, duration: 15.9 },
+  heroReel,
+];
+
+// AI video work already on the site, hosted on YouTube. Loaded only on request.
+export interface AIVideo {
+  youtubeId: string;
+  title: string;
+  orientation: WorkOrientation;
+}
+
+export const aiVideos: AIVideo[] = [
+  { youtubeId: "cf-IxJTJOUg", title: "AI Long-form", orientation: "landscape" },
+  { youtubeId: "ii2f0Rf38lM", title: "AI Short — 1", orientation: "vertical" },
+  { youtubeId: "fdoekr4m7ag", title: "AI Short — 2", orientation: "vertical" },
 ];
